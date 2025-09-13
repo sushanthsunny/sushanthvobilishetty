@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    import openai
+
+# Initialize the OpenAI API client
+openai.api_key = 'YOUR_OPENAI_API_KEY'
+
+def analyze_code(code):
+    """
+    Analyze the submitted code for issues, explanations, and suggestions.
+    """
+    prompt = f"""
+You are an AI programming assistant. Analyze the following code, explain what it does, detect errors if any, and suggest improvements or debugging tips.
+
+Code:
+{code}
+
+Provide:
+1. Explanation:
+2. Error detection:
+3. Debugging suggestions:
+4. Possible improvements:
+"""
+    response = openai.Completion.create(
+        engine="text-davinci-003",
+        prompt=prompt,
+        max_tokens=500,
+        temperature=0,
+        n=1,
+        stop=None
+    )
+    return response.choices[0].text.strip()
+
+def generate_exercise(level):
+    """
+    Generate a programming exercise based on difficulty level.
+    """
+    prompt = f"""
+You are an AI tutor. Generate a programming exercise suitable for a {level} difficulty level.
+
+Exercise:
+"""
+    response = openai.Completion.create(
+        engine="text-davinci-003",
+        prompt=prompt,
+        max_tokens=200,
+        temperature=0.7
+    )
+    return response.choices[0].text.strip()
+
+def interactive_tutorial(topic):
+    """
+    Provide step-by-step interactive tutorial for the given topic.
+    """
+    prompt = f"""
+You are an AI tutor. Provide an interactive, step-by-step tutorial on the following programming topic:
+
+Topic: {topic}
+
+Tutorial:
+"""
+    response = openai.Completion.create(
+        engine="text-davinci-003",
+        prompt=prompt,
+        max_tokens=700,
+        temperature=0.7
+    )
+    return response.choices[0].text.strip()
+
+def main():
+    print("Welcome to AI-Powered Code Learning and Debugging Assistant")
+    while True:
+        print("\nChoose your option:\n1. Analyze Code\n2. Generate Programming Exercise\n3. Get Interactive Tutorial\n4. Exit")
+        choice = input("Enter your choice (1-4): ")
+
+        if choice == '1':
+            code_input = input("Paste your code here:\n")
+            result = analyze_code(code_input)
+            print("\nAI Analysis:\n", result)
+
+        elif choice == '2':
+            level = input("Enter difficulty level (Beginner, Intermediate, Advanced): ")
+            exercise = generate_exercise(level)
+            print("\nGenerated Exercise:\n", exercise)
+
+        elif choice == '3':
+            topic = input("Enter programming topic you want to learn: ")
+            tutorial = interactive_tutorial(topic)
+            print("\nInteractive Tutorial:\n", tutorial)
+
+        elif choice == '4':
+            print("Exiting assistant. Happy coding!")
+            break
+
+        else:
+            print("Invalid option. Please try again.")
+
+if _name_ == "_main_":
+    main()
+</body>
+</html>
